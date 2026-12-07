@@ -42,7 +42,17 @@ import { ProjectItem } from '../../data/portfolio.data';
           </div>
 
           <div class="modal-footer">
-            <a [href]="project.link" target="_blank" rel="noopener" class="btn-primary">
+            @if (project.liveLink) {
+              <a [href]="project.liveLink" target="_blank" rel="noopener" class="btn-primary">
+                Live Demo ↗
+              </a>
+            }
+            <a
+              [href]="project.link"
+              target="_blank"
+              rel="noopener"
+              [class]="project.liveLink ? 'btn-secondary' : 'btn-primary'"
+            >
               View on GitHub ↗
             </a>
             <button type="button" class="btn-secondary" (click)="close.emit()">

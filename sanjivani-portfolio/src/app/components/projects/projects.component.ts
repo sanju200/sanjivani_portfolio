@@ -35,15 +35,28 @@ import { MagneticDirective } from '../../directives/magnetic.directive';
 
               <div class="project-top">
                 <span class="project-badge font-mono">{{ project.badge }}</span>
-                <a
-                  [href]="project.link"
-                  target="_blank"
-                  rel="noopener"
-                  class="ext-link font-mono"
-                  aria-label="Open project on GitHub"
-                >
-                  GitHub ↗
-                </a>
+                <div class="project-links">
+                  @if (project.liveLink) {
+                    <a
+                      [href]="project.liveLink"
+                      target="_blank"
+                      rel="noopener"
+                      class="ext-link live-link font-mono"
+                      [attr.aria-label]="'Open ' + project.title + ' live site'"
+                    >
+                      Live ↗
+                    </a>
+                  }
+                  <a
+                    [href]="project.link"
+                    target="_blank"
+                    rel="noopener"
+                    class="ext-link font-mono"
+                    [attr.aria-label]="'Open ' + project.title + ' on GitHub'"
+                  >
+                    GitHub ↗
+                  </a>
+                </div>
               </div>
 
               <h3 class="project-title">{{ project.title }}</h3>
@@ -84,6 +97,18 @@ import { MagneticDirective } from '../../directives/magnetic.directive';
                   <span>Inspect Architecture</span>
                   <span>⚡</span>
                 </button>
+                @if (project.liveLink) {
+                  <a
+                    [href]="project.liveLink"
+                    target="_blank"
+                    rel="noopener"
+                    class="btn-secondary live-btn"
+                    appMagnetic
+                  >
+                    <span>Live Demo</span>
+                    <span>↗</span>
+                  </a>
+                }
               </div>
             </article>
           }
@@ -120,7 +145,14 @@ import { MagneticDirective } from '../../directives/magnetic.directive';
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.75rem;
       margin-bottom: 1.15rem;
+    }
+    .project-links {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-shrink: 0;
     }
     .project-badge {
       font-size: 0.72rem;
@@ -142,6 +174,8 @@ import { MagneticDirective } from '../../directives/magnetic.directive';
       transition: color 0.2s ease;
     }
     .ext-link:hover { color: var(--accent-cyan); }
+    .live-link { color: var(--accent-cyan); }
+    .accent-indigo .live-link { color: var(--accent-indigo); }
     .project-title {
       font-family: var(--font-display);
       font-size: 1.75rem;
@@ -215,9 +249,15 @@ import { MagneticDirective } from '../../directives/magnetic.directive';
     }
     .project-actions {
       margin-top: auto;
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
     .inspect-btn {
-      width: 100%;
+      flex: 1;
+    }
+    .live-btn {
+      flex-shrink: 0;
     }
     @media (max-width: 900px) {
       .projects-grid { grid-template-columns: 1fr; }

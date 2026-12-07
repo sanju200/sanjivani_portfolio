@@ -39,6 +39,7 @@ export interface ProjectItem {
   }[];
   accent: 'cyan' | 'indigo';
   link: string;
+  liveLink?: string;
   badge: string;
 }
 
@@ -239,7 +240,8 @@ export const PROJECTS: ProjectItem[] = [
       { stage: '04. Playwright E2E', detail: 'Automated end-to-end verification of invoice workflows' }
     ],
     accent: 'cyan',
-    link: 'https://github.com/sanju200'
+    link: 'https://github.com/sanju200',
+    liveLink: 'https://fasttrackinvo-dev.kizora.tech/'
   },
   {
     id: 'quickcart',
@@ -269,7 +271,8 @@ export const PROJECTS: ProjectItem[] = [
       { stage: '04. Live Analytics', detail: 'React + Chart.js dashboard accelerating decisions by 40%' }
     ],
     accent: 'indigo',
-    link: 'https://github.com/sanju200'
+    link: 'https://github.com/sanju200',
+    liveLink: 'https://quick-cart-web-tau.vercel.app/'
   }
 ];
 
