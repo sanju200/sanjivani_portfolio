@@ -62,7 +62,7 @@ interface OrbitNode {
       display: grid;
       place-items: center;
       overflow: hidden;
-      background: radial-gradient(circle at center, rgba(52, 211, 153, 0.09), rgba(8, 20, 16, 0.88) 70%);
+      background: radial-gradient(circle at center, rgba(167, 139, 250, 0.14), var(--bg-glass) 70%);
       margin: 2rem 0;
       user-select: none;
     }
@@ -79,7 +79,7 @@ interface OrbitNode {
       width: 110px;
       height: 110px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(52, 211, 153, 0.26), rgba(251, 191, 36, 0.14), transparent 72%);
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.25), rgba(232, 121, 249, 0.14), transparent 72%);
       filter: blur(8px);
       animation: morphBlob 10s ease-in-out infinite;
     }
@@ -87,8 +87,8 @@ interface OrbitNode {
       position: absolute;
       padding: 0.4rem 0.85rem;
       border-radius: 999px;
-      background: rgba(11, 27, 22, 0.88);
-      border: 1px solid rgba(52, 211, 153, 0.32);
+      background: var(--bg-modal);
+      border: 1px solid var(--border-glow);
       color: var(--text-primary);
       font-size: 0.8rem;
       white-space: nowrap;
@@ -100,7 +100,7 @@ interface OrbitNode {
     .orbit-tag:hover {
       border-color: var(--accent-cyan);
       color: var(--accent-cyan);
-      box-shadow: 0 0 22px rgba(52, 211, 153, 0.45);
+      box-shadow: 0 10px 24px -6px rgba(124, 58, 237, 0.28);
     }
   `]
 })

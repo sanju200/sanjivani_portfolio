@@ -69,7 +69,8 @@ interface PaletteAction {
       width: 100%;
       max-width: 560px;
       background: rgba(11, 15, 25, 0.96);
-      border: 1px solid rgba(52, 211, 153, 0.3);
+      background: var(--bg-modal);
+      border: 1px solid var(--border-glow);
       overflow: hidden;
       box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.85);
     }
@@ -96,7 +97,7 @@ interface PaletteAction {
     .esc-badge {
       font-size: 0.7rem;
       color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--bg-chip);
       border: 1px solid rgba(148, 163, 184, 0.2);
       border-radius: 0.35rem;
       padding: 0.2rem 0.45rem;
@@ -125,7 +126,7 @@ interface PaletteAction {
       transition: background 0.15s ease;
     }
     .palette-item:hover {
-      background: rgba(52, 211, 153, 0.12);
+      background: rgba(124, 58, 237, 0.1);
     }
     .item-label {
       font-weight: 500;

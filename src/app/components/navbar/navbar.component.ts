@@ -1,4 +1,4 @@
-import { Component, EventEmitter, HostListener, Input, Output, signal } from '@angular/core';
+import { Component, EventEmitter, HostListener, Input, OnInit, Output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MagneticDirective } from '../../directives/magnetic.directive';
 
@@ -23,6 +23,18 @@ import { MagneticDirective } from '../../directives/magnetic.directive';
         </nav>
 
         <div class="nav-actions">
+          <button
+            type="button"
+            class="theme-btn font-mono"
+            (click)="toggleTheme()"
+            [attr.aria-label]="isDark() ? 'Switch to light theme' : 'Switch to dark theme'"
+            [title]="isDark() ? 'Switch to Light Theme' : 'Switch to Dark Theme'"
+            appMagnetic
+          >
+            <span>{{ isDark() ? '☀️' : '🌙' }}</span>
+            <span class="cmd-label">{{ isDark() ? 'Light' : 'Dark' }}</span>
+          </button>
+
           <button
             type="button"
             class="cmd-btn font-mono"
@@ -76,10 +88,10 @@ import { MagneticDirective } from '../../directives/magnetic.directive';
       border-bottom: 1px solid transparent;
     }
     .nav-wrapper.scrolled {
-      background: rgba(6, 16, 13, 0.84);
+      background: var(--bg-nav);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-bottom-color: rgba(52, 211, 153, 0.14);
+      border-bottom-color: var(--border-subtle);
     }
     .scroll-progress {
       position: absolute;
@@ -104,8 +116,8 @@ import { MagneticDirective } from '../../directives/magnetic.directive';
       gap: 0.25rem;
       padding: 0.3rem;
       border-radius: 999px;
-      background: rgba(11, 27, 22, 0.7);
-      border: 1px solid rgba(52, 211, 153, 0.15);
+      background: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
     }
     .nav-link {
       color: var(--text-secondary);
@@ -119,7 +131,7 @@ import { MagneticDirective } from '../../directives/magnetic.directive';
     .nav-link:hover,
     .nav-link.active {
       color: var(--text-primary);
-      background: rgba(52, 211, 153, 0.14);
+      background: rgba(124, 58, 237, 0.1);
     }
     .nav-link.active {
       color: var(--accent-cyan);
@@ -129,20 +141,20 @@ import { MagneticDirective } from '../../directives/magnetic.directive';
       align-items: center;
       gap: 0.65rem;
     }
-    .cmd-btn {
+    .cmd-btn, .theme-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
       padding: 0.45rem 0.75rem;
       border-radius: 0.65rem;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       font-size: 0.78rem;
       cursor: pointer;
-      transition: border-color 0.25s ease, color 0.25s ease;
+      transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
     }
-    .cmd-btn:hover {
+    .cmd-btn:hover, .theme-btn:hover {
       border-color: var(--accent-cyan);
       color: var(--accent-cyan);
     }
@@ -153,9 +165,9 @@ import { MagneticDirective } from '../../directives/magnetic.directive';
       font-size: 0.85rem;
       font-weight: 600;
       text-decoration: none;
-      color: #041a12;
-      background: linear-gradient(135deg, var(--accent-cyan), #a7f3d0);
-      box-shadow: 0 4px 18px -4px rgba(52, 211, 153, 0.5);
+      color: var(--btn-primary-text);
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
+      box-shadow: 0 4px 18px -4px rgba(124, 58, 237, 0.42);
     }
     .mobile-toggle {
       display: none;
@@ -177,7 +189,7 @@ import { MagneticDirective } from '../../directives/magnetic.directive';
       display: flex;
       flex-direction: column;
       padding: 1rem 1.5rem 1.5rem;
-      background: rgba(6, 16, 13, 0.96);
+      background: var(--bg-nav-drawer);
       border-bottom: 1px solid var(--border-subtle);
       gap: 0.5rem;
     }
@@ -193,13 +205,14 @@ import { MagneticDirective } from '../../directives/magnetic.directive';
     }
   `]
 })
-export class NavbarComponent {
+export class NavbarComponent implements OnInit {
   @Input() activeSection = 'hero';
   @Output() openCommandPalette = new EventEmitter<void>();
 
   readonly isScrolled = signal(false);
   readonly scrollProgress = signal(0);
   readonly mobileOpen = signal(false);
+  readonly isDark = signal(false);
 
   readonly navItems = [
     { id: 'hero', label: 'Home' },
@@ -209,6 +222,35 @@ export class NavbarComponent {
     { id: 'achievements', label: 'Achievements' },
     { id: 'contact', label: 'Contact' }
   ];
+
+  ngOnInit(): void {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('portfolio-theme');
+      this.applyTheme(saved === 'dark');
+    }
+  }
+
+  toggleTheme(): void {
+    this.applyTheme(!this.isDark());
+  }
+
+  private applyTheme(dark: boolean): void {
+    this.isDark.set(dark);
+    if (typeof document !== 'undefined') {
+      if (dark) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute('content', dark ? '#0b0714' : '#f6f3ff');
+      }
+    }
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem('portfolio-theme', dark ? 'dark' : 'light');
+    }
+  }
 
   @HostListener('window:scroll')
   onScroll(): void {

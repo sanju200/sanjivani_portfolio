@@ -112,14 +112,14 @@ import { PROFILE, ProjectItem } from './data/portfolio.data';
       height: 460px;
       top: -120px;
       left: -120px;
-      background: radial-gradient(circle, rgba(52, 211, 153, 0.28), transparent 70%);
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.28), transparent 70%);
     }
     .orb-2 {
       width: 520px;
       height: 520px;
       bottom: -160px;
       right: -120px;
-      background: radial-gradient(circle, rgba(52, 211, 153, 0.24), transparent 70%);
+      background: radial-gradient(circle, rgba(232, 121, 249, 0.2), transparent 70%);
     }
     .cursor-spotlight {
       position: fixed;
@@ -128,7 +128,7 @@ import { PROFILE, ProjectItem } from './data/portfolio.data';
       width: 440px;
       height: 440px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(52, 211, 153, 0.09), transparent 65%);
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.08), transparent 65%);
       pointer-events: none;
       z-index: 1;
       transition: transform 0.12s ease-out;
@@ -140,7 +140,7 @@ import { PROFILE, ProjectItem } from './data/portfolio.data';
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      border: 1.5px solid rgba(52, 211, 153, 0.55);
+      border: 1.5px solid rgba(124, 58, 237, 0.45);
       pointer-events: none;
       z-index: 120;
       transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), width 0.2s ease, height 0.2s ease, top 0.2s ease, left 0.2s ease, border-color 0.2s ease;
@@ -151,7 +151,7 @@ import { PROFILE, ProjectItem } from './data/portfolio.data';
       top: -26px;
       left: -26px;
       border-color: var(--accent-indigo);
-      background: rgba(52, 211, 153, 0.09);
+      background: rgba(124, 58, 237, 0.08);
     }
     .cursor-dot {
       position: fixed;
@@ -174,7 +174,7 @@ import { PROFILE, ProjectItem } from './data/portfolio.data';
       z-index: 2;
       border-top: 1px solid var(--border-subtle);
       padding: 2rem 0;
-      background: rgba(6, 16, 13, 0.8);
+      background: var(--bg-nav);
     }
     .footer-inner {
       display: flex;
@@ -195,18 +195,18 @@ import { PROFILE, ProjectItem } from './data/portfolio.data';
       z-index: 150;
       padding: 0.8rem 1.25rem;
       border-radius: 0.75rem;
-      background: rgba(10, 25, 20, 0.95);
-      border: 1px solid var(--accent-emerald);
-      color: var(--accent-emerald);
+      background: var(--bg-modal);
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
       font-size: 0.82rem;
-      box-shadow: 0 15px 40px -10px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 15px 40px -10px rgba(91, 33, 182, 0.25);
       animation: slideToast 0.3s var(--ease-out-expo);
     }
     .preloader {
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: #06100d;
+      background: var(--bg-primary);
       display: grid;
       place-items: center;
       transition: opacity 0.4s ease, visibility 0.4s ease;

@@ -57,16 +57,16 @@ interface TerminalLine {
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      background: rgba(8, 12, 22, 0.88);
-      border: 1px solid rgba(52, 211, 153, 0.24);
-      box-shadow: 0 25px 60px -15px rgba(3, 12, 9, 0.78), 0 0 40px -15px rgba(52, 211, 153, 0.22);
+      background: rgba(26, 16, 48, 0.96);
+      border: 1px solid rgba(124, 58, 237, 0.25);
+      box-shadow: 0 24px 55px -16px rgba(91, 33, 182, 0.28), 0 0 36px -14px rgba(167, 139, 250, 0.3);
     }
     .terminal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0.75rem 1rem;
-      background: rgba(11, 27, 22, 0.86);
+      background: rgba(21, 14, 38, 0.86);
       border-bottom: 1px solid rgba(148, 163, 184, 0.12);
     }
     .dots {
@@ -83,14 +83,14 @@ interface TerminalLine {
     .green { background: #34d399; }
     .terminal-title {
       font-size: 0.78rem;
-      color: var(--text-secondary);
+      color: #c4b5fd;
     }
     .terminal-badge {
       font-size: 0.7rem;
-      color: var(--accent-cyan);
+      color: #ddd6fe;
       padding: 0.15rem 0.45rem;
       border-radius: 0.35rem;
-      background: rgba(52, 211, 153, 0.1);
+      background: rgba(196, 181, 253, 0.14);
     }
     .terminal-body {
       padding: 1rem 1.15rem;
@@ -102,9 +102,9 @@ interface TerminalLine {
       flex-direction: column;
       gap: 0.32rem;
     }
-    .line.cmd { color: var(--accent-cyan); }
-    .line.out { color: var(--text-secondary); }
-    .line.accent { color: var(--accent-emerald); }
+    .line.cmd { color: #c4b5fd; }
+    .line.out { color: #e2dcf5; }
+    .line.accent { color: #f0abfc; }
     .input-row {
       display: flex;
       align-items: center;
@@ -112,7 +112,7 @@ interface TerminalLine {
       margin-top: 0.25rem;
     }
     .prompt {
-      color: var(--accent-indigo);
+      color: #e879f9;
       font-weight: 700;
     }
     input {
@@ -120,7 +120,7 @@ interface TerminalLine {
       background: transparent;
       border: none;
       outline: none;
-      color: var(--text-primary);
+      color: #faf8ff;
       font-family: var(--font-mono);
       font-size: 0.82rem;
     }
@@ -130,12 +130,12 @@ interface TerminalLine {
       gap: 0.45rem;
       padding: 0.7rem 1rem;
       border-top: 1px solid rgba(148, 163, 184, 0.1);
-      background: rgba(10, 25, 20, 0.58);
+      background: rgba(18, 12, 33, 0.58);
     }
     .chip {
-      background: rgba(52, 211, 153, 0.08);
-      border: 1px solid rgba(52, 211, 153, 0.24);
-      color: var(--accent-cyan);
+      background: rgba(196, 181, 253, 0.12);
+      border: 1px solid rgba(196, 181, 253, 0.28);
+      color: #ddd6fe;
       padding: 0.25rem 0.6rem;
       border-radius: 0.4rem;
       font-family: var(--font-mono);
@@ -144,7 +144,7 @@ interface TerminalLine {
       transition: background 0.2s ease, transform 0.2s ease;
     }
     .chip:hover {
-      background: rgba(52, 211, 153, 0.22);
+      background: rgba(196, 181, 253, 0.22);
       transform: translateY(-1px);
     }
   `]

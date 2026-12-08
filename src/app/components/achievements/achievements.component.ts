@@ -95,16 +95,16 @@ import { Tilt3dDirective } from '../../directives/tilt-3d.directive';
       display: inline-block;
       padding: 0.4rem 0.75rem;
       border-radius: 0.6rem;
-      background: rgba(52, 211, 153, 0.1);
-      border: 1px solid rgba(52, 211, 153, 0.25);
+      background: rgba(124, 58, 237, 0.08);
+      border: 1px solid rgba(124, 58, 237, 0.22);
       color: var(--accent-cyan);
       font-weight: 700;
       font-size: 0.85rem;
       margin-bottom: 1rem;
     }
     .spotlight-card .ach-icon {
-      background: rgba(52, 211, 153, 0.12);
-      border-color: rgba(52, 211, 153, 0.28);
+      background: rgba(168, 85, 247, 0.1);
+      border-color: rgba(168, 85, 247, 0.24);
       color: var(--accent-indigo);
     }
     .ach-platform {
@@ -143,7 +143,7 @@ import { Tilt3dDirective } from '../../directives/tilt-3d.directive';
       gap: 1rem;
       padding: 1rem 1.25rem;
       border-radius: 0.85rem;
-      background: rgba(6, 16, 13, 0.58);
+      background: var(--bg-surface-subtle);
       border: 1px solid rgba(148, 163, 184, 0.1);
       flex-wrap: wrap;
     }
@@ -165,8 +165,8 @@ import { Tilt3dDirective } from '../../directives/tilt-3d.directive';
     .edu-score {
       font-size: 0.8rem;
       color: var(--accent-cyan);
-      background: rgba(52, 211, 153, 0.1);
-      border: 1px solid rgba(52, 211, 153, 0.22);
+      background: rgba(124, 58, 237, 0.08);
+      border: 1px solid rgba(124, 58, 237, 0.2);
       padding: 0.25rem 0.65rem;
       border-radius: 0.45rem;
     }

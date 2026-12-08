@@ -103,7 +103,7 @@ import { Tilt3dDirective } from '../../directives/tilt-3d.directive';
       width: 2px;
       max-height: calc(100% - 1rem);
       background: linear-gradient(180deg, var(--accent-cyan), var(--accent-indigo), var(--accent-emerald));
-      box-shadow: 0 0 14px rgba(52, 211, 153, 0.7);
+      box-shadow: 0 0 14px rgba(124, 58, 237, 0.5);
       transition: height 0.12s ease-out;
     }
     .beam-spark {
@@ -135,7 +135,7 @@ import { Tilt3dDirective } from '../../directives/tilt-3d.directive';
     }
     .timeline-node.active {
       border-color: var(--accent-cyan);
-      box-shadow: 0 0 18px rgba(52, 211, 153, 0.6);
+      box-shadow: 0 0 18px rgba(124, 58, 237, 0.45);
     }
     .node-core {
       width: 8px;
@@ -184,8 +184,8 @@ import { Tilt3dDirective } from '../../directives/tilt-3d.directive';
       color: var(--text-secondary);
       padding: 0.35rem 0.8rem;
       border-radius: 0.5rem;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(148, 163, 184, 0.14);
+      background: rgba(124, 58, 237, 0.06);
+      border: 1px solid rgba(124, 58, 237, 0.16);
     }
     .exp-list {
       list-style: none;
@@ -227,8 +227,8 @@ import { Tilt3dDirective } from '../../directives/tilt-3d.directive';
     .stack-chip {
       font-size: 0.74rem;
       color: var(--text-secondary);
-      background: rgba(52, 211, 153, 0.09);
-      border: 1px solid rgba(52, 211, 153, 0.24);
+      background: rgba(168, 85, 247, 0.08);
+      border: 1px solid rgba(168, 85, 247, 0.22);
       padding: 0.28rem 0.65rem;
       border-radius: 0.45rem;
     }

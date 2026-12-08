@@ -132,13 +132,13 @@ import { MagneticDirective } from '../../directives/magnetic.directive';
     .project-glow {
       position: absolute;
       inset: 0;
-      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(52, 211, 153, 0.14), transparent 60%);
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(124, 58, 237, 0.09), transparent 60%);
       opacity: 0;
       transition: opacity 0.35s ease;
       pointer-events: none;
     }
     .accent-indigo .project-glow {
-      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(52, 211, 153, 0.16), transparent 60%);
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(168, 85, 247, 0.1), transparent 60%);
     }
     .project-card:hover .project-glow { opacity: 1; }
     .project-top {
@@ -157,15 +157,15 @@ import { MagneticDirective } from '../../directives/magnetic.directive';
     .project-badge {
       font-size: 0.72rem;
       color: var(--accent-cyan);
-      background: rgba(52, 211, 153, 0.1);
-      border: 1px solid rgba(52, 211, 153, 0.25);
+      background: rgba(124, 58, 237, 0.09);
+      border: 1px solid rgba(124, 58, 237, 0.22);
       padding: 0.3rem 0.7rem;
       border-radius: 999px;
     }
     .accent-indigo .project-badge {
       color: var(--accent-indigo);
-      background: rgba(52, 211, 153, 0.1);
-      border-color: rgba(52, 211, 153, 0.25);
+      background: rgba(168, 85, 247, 0.09);
+      border-color: rgba(168, 85, 247, 0.22);
     }
     .ext-link {
       color: var(--text-secondary);
@@ -197,7 +197,7 @@ import { MagneticDirective } from '../../directives/magnetic.directive';
     .pipeline-box {
       padding: 0.9rem 1rem;
       border-radius: 0.85rem;
-      background: rgba(6, 16, 13, 0.68);
+      background: var(--bg-surface-subtle);
       border: 1px solid rgba(148, 163, 184, 0.12);
       margin-bottom: 1.25rem;
     }
@@ -215,14 +215,14 @@ import { MagneticDirective } from '../../directives/magnetic.directive';
     .pipe-step {
       padding: 0.45rem 0.6rem;
       border-radius: 0.5rem;
-      background: rgba(52, 211, 153, 0.07);
-      border: 1px solid rgba(52, 211, 153, 0.18);
+      background: rgba(124, 58, 237, 0.06);
+      border: 1px solid rgba(124, 58, 237, 0.16);
       font-size: 0.72rem;
       color: var(--text-primary);
     }
     .accent-indigo .pipe-step {
-      background: rgba(52, 211, 153, 0.08);
-      border-color: rgba(52, 211, 153, 0.22);
+      background: rgba(168, 85, 247, 0.07);
+      border-color: rgba(168, 85, 247, 0.2);
     }
     .project-highlights {
       margin: 0 0 1.35rem;
@@ -243,8 +243,8 @@ import { MagneticDirective } from '../../directives/magnetic.directive';
       font-size: 0.72rem;
       padding: 0.25rem 0.6rem;
       border-radius: 0.4rem;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(148, 163, 184, 0.15);
+      background: var(--bg-chip);
+      border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
     }
     .project-actions {

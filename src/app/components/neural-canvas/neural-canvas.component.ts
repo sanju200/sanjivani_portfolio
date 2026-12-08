@@ -67,10 +67,10 @@ export class NeuralCanvasComponent implements AfterViewInit, OnDestroy {
       speed: 0.008,
       phase: 0,
       lineWidth: 1.6,
-      strokeStart: 'rgba(52, 211, 153, 0.04)',
-      strokeMid: 'rgba(52, 211, 153, 0.28)',
-      strokeEnd: 'rgba(251, 191, 36, 0.05)',
-      fillAlpha: 0.035
+      strokeStart: 'rgba(124, 58, 237, 0.04)',
+      strokeMid: 'rgba(124, 58, 237, 0.22)',
+      strokeEnd: 'rgba(192, 38, 211, 0.05)',
+      fillAlpha: 0.045
     },
     {
       yRatio: 0.44,
@@ -79,10 +79,10 @@ export class NeuralCanvasComponent implements AfterViewInit, OnDestroy {
       speed: -0.006,
       phase: 1.6,
       lineWidth: 1.4,
-      strokeStart: 'rgba(251, 191, 36, 0.04)',
-      strokeMid: 'rgba(251, 191, 36, 0.22)',
-      strokeEnd: 'rgba(52, 211, 153, 0.06)',
-      fillAlpha: 0.03
+      strokeStart: 'rgba(167, 139, 250, 0.04)',
+      strokeMid: 'rgba(139, 92, 246, 0.2)',
+      strokeEnd: 'rgba(124, 58, 237, 0.06)',
+      fillAlpha: 0.04
     },
     {
       yRatio: 0.62,
@@ -91,10 +91,10 @@ export class NeuralCanvasComponent implements AfterViewInit, OnDestroy {
       speed: 0.007,
       phase: 3.1,
       lineWidth: 1.5,
-      strokeStart: 'rgba(110, 231, 183, 0.03)',
-      strokeMid: 'rgba(52, 211, 153, 0.22)',
-      strokeEnd: 'rgba(251, 191, 36, 0.05)',
-      fillAlpha: 0.028
+      strokeStart: 'rgba(192, 38, 211, 0.03)',
+      strokeMid: 'rgba(167, 139, 250, 0.22)',
+      strokeEnd: 'rgba(124, 58, 237, 0.05)',
+      fillAlpha: 0.035
     },
     {
       yRatio: 0.78,
@@ -103,10 +103,10 @@ export class NeuralCanvasComponent implements AfterViewInit, OnDestroy {
       speed: -0.005,
       phase: 4.5,
       lineWidth: 1.2,
-      strokeStart: 'rgba(251, 191, 36, 0.03)',
-      strokeMid: 'rgba(167, 243, 208, 0.18)',
-      strokeEnd: 'rgba(52, 211, 153, 0.04)',
-      fillAlpha: 0.022
+      strokeStart: 'rgba(192, 38, 211, 0.03)',
+      strokeMid: 'rgba(139, 92, 246, 0.16)',
+      strokeEnd: 'rgba(167, 139, 250, 0.04)',
+      fillAlpha: 0.03
     }
   ];
 
@@ -215,9 +215,9 @@ export class NeuralCanvasComponent implements AfterViewInit, OnDestroy {
       ctx.closePath();
 
       const fillGrad = ctx.createLinearGradient(0, baseY - ribbon.amplitude, 0, this.height);
-      fillGrad.addColorStop(0, `rgba(52, 211, 153, ${ribbon.fillAlpha})`);
-      fillGrad.addColorStop(0.45, `rgba(251, 191, 36, ${ribbon.fillAlpha * 0.65})`);
-      fillGrad.addColorStop(1, 'rgba(6, 16, 13, 0)');
+      fillGrad.addColorStop(0, `rgba(167, 139, 250, ${ribbon.fillAlpha})`);
+      fillGrad.addColorStop(0.45, `rgba(196, 181, 253, ${ribbon.fillAlpha * 0.7})`);
+      fillGrad.addColorStop(1, 'rgba(246, 243, 255, 0)');
       ctx.fillStyle = fillGrad;
       ctx.fill();
     }
@@ -230,7 +230,7 @@ export class NeuralCanvasComponent implements AfterViewInit, OnDestroy {
 
       ctx.beginPath();
       ctx.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(52, 211, 153, ${ripple.alpha.toFixed(3)})`;
+      ctx.strokeStyle = `rgba(124, 58, 237, ${ripple.alpha.toFixed(3)})`;
       ctx.lineWidth = 1.4;
       ctx.stroke();
 

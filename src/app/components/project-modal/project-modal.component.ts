@@ -80,7 +80,8 @@ import { ProjectItem } from '../../data/portfolio.data';
       max-width: 680px;
       padding: 2rem;
       background: rgba(11, 15, 25, 0.96);
-      border: 1px solid rgba(52, 211, 153, 0.3);
+      background: var(--bg-modal);
+      border: 1px solid var(--border-glow);
       animation: popUp 0.32s var(--ease-out-expo);
       max-height: 90vh;
       overflow-y: auto;
@@ -94,8 +95,8 @@ import { ProjectItem } from '../../data/portfolio.data';
     .modal-badge {
       font-size: 0.72rem;
       color: var(--accent-cyan);
-      background: rgba(52, 211, 153, 0.1);
-      border: 1px solid rgba(52, 211, 153, 0.25);
+      background: rgba(124, 58, 237, 0.08);
+      border: 1px solid rgba(124, 58, 237, 0.2);
       padding: 0.25rem 0.65rem;
       border-radius: 999px;
     }
@@ -110,7 +111,7 @@ import { ProjectItem } from '../../data/portfolio.data';
       font-weight: 500;
     }
     .close-btn {
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--bg-chip);
       border: 1px solid rgba(148, 163, 184, 0.2);
       color: var(--text-secondary);
       border-radius: 0.5rem;
@@ -139,8 +140,8 @@ import { ProjectItem } from '../../data/portfolio.data';
     .arch-node {
       padding: 0.9rem 1rem;
       border-radius: 0.75rem;
-      background: rgba(6, 16, 13, 0.72);
-      border: 1px solid rgba(52, 211, 153, 0.18);
+      background: var(--bg-surface-subtle);
+      border: 1px solid var(--border-subtle);
     }
     .arch-stage {
       font-size: 0.78rem;
@@ -162,7 +163,7 @@ import { ProjectItem } from '../../data/portfolio.data';
       font-size: 0.72rem;
       padding: 0.25rem 0.6rem;
       border-radius: 0.4rem;
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--bg-chip);
       border: 1px solid rgba(148, 163, 184, 0.16);
       color: var(--text-secondary);
     }

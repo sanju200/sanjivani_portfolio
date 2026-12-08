@@ -88,8 +88,8 @@ type CategoryFilter = 'All' | SkillItem['category'];
       color: var(--text-muted);
     }
     .filter-tab {
-      background: rgba(11, 27, 22, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       padding: 0.42rem 0.85rem;
       border-radius: 999px;
@@ -102,10 +102,10 @@ type CategoryFilter = 'All' | SkillItem['category'];
       color: var(--text-primary);
     }
     .filter-tab.active {
-      background: linear-gradient(135deg, rgba(52, 211, 153, 0.22), rgba(251, 191, 36, 0.2));
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.12), rgba(168, 85, 247, 0.14));
       border-color: var(--accent-cyan);
       color: var(--accent-cyan);
-      box-shadow: 0 0 20px -6px rgba(52, 211, 153, 0.45);
+      box-shadow: 0 6px 18px -6px rgba(124, 58, 237, 0.35);
     }
     .skills-grid {
       display: grid;
@@ -122,7 +122,7 @@ type CategoryFilter = 'All' | SkillItem['category'];
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(52, 211, 153, 0.13), transparent 65%);
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(124, 58, 237, 0.08), transparent 65%);
       opacity: 0;
       transition: opacity 0.3s ease;
       pointer-events: none;
