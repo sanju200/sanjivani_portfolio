@@ -80,7 +80,7 @@ import { ProjectItem } from '../../data/portfolio.data';
       max-width: 680px;
       padding: 2rem;
       background: rgba(11, 15, 25, 0.96);
-      border: 1px solid rgba(34, 211, 238, 0.3);
+      border: 1px solid rgba(52, 211, 153, 0.3);
       animation: popUp 0.32s var(--ease-out-expo);
       max-height: 90vh;
       overflow-y: auto;
@@ -94,8 +94,8 @@ import { ProjectItem } from '../../data/portfolio.data';
     .modal-badge {
       font-size: 0.72rem;
       color: var(--accent-cyan);
-      background: rgba(34, 211, 238, 0.1);
-      border: 1px solid rgba(34, 211, 238, 0.25);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
       padding: 0.25rem 0.65rem;
       border-radius: 999px;
     }
@@ -139,8 +139,8 @@ import { ProjectItem } from '../../data/portfolio.data';
     .arch-node {
       padding: 0.9rem 1rem;
       border-radius: 0.75rem;
-      background: rgba(6, 7, 11, 0.7);
-      border: 1px solid rgba(34, 211, 238, 0.18);
+      background: rgba(6, 16, 13, 0.72);
+      border: 1px solid rgba(52, 211, 153, 0.18);
     }
     .arch-stage {
       font-size: 0.78rem;

@@ -26,17 +26,20 @@ type CategoryFilter = 'All' | SkillItem['category'];
 
         <app-tech-orbit (selectCategory)="selectedCategory.set($event)" appScrollReveal [revealDelay]="60" />
 
-        <div class="filter-bar" appScrollReveal [revealDelay]="100">
-          @for (cat of categories; track cat) {
-            <button
-              type="button"
-              class="filter-tab font-mono"
-              [class.active]="selectedCategory() === cat"
-              (click)="selectedCategory.set(cat)"
-            >
-              {{ cat }}
-            </button>
-          }
+        <div class="skills-toolbar" appScrollReveal [revealDelay]="100">
+          <div class="filter-bar">
+            @for (cat of categories; track cat) {
+              <button
+                type="button"
+                class="filter-tab font-mono"
+                [class.active]="selectedCategory() === cat"
+                (click)="selectedCategory.set(cat)"
+              >
+                {{ cat }}
+              </button>
+            }
+          </div>
+          <span class="skills-count font-mono">{{ filteredSkills().length }} skills</span>
         </div>
 
         <div class="skills-grid">
@@ -44,23 +47,21 @@ type CategoryFilter = 'All' | SkillItem['category'];
             <div
               class="skill-card glass-card"
               appTilt3d
-              [tiltMax]="6"
-              [style.animation-delay]="(i % 8) * 40 + 'ms'"
+              [tiltMax]="5"
+              [style.animation-delay]="(i % 8) * 35 + 'ms'"
             >
               <div class="skill-top">
-                <div>
-                  <div class="skill-name">{{ skill.name }}</div>
-                  <div class="skill-cat font-mono">{{ skill.category }}</div>
-                </div>
-                <span class="skill-tag font-mono">{{ skill.tag }}</span>
+                <div class="skill-name">{{ skill.name }}</div>
+                <span class="skill-pct font-mono">{{ skill.level }}%</span>
               </div>
 
               <div class="bar-track">
                 <div class="bar-fill" [style.width.%]="skill.level"></div>
               </div>
+
               <div class="bar-meta font-mono">
-                <span>Proficiency</span>
-                <span>{{ skill.level }}%</span>
+                <span>{{ skill.category }}</span>
+                <span class="skill-tag">{{ skill.tag }}</span>
               </div>
             </div>
           }
@@ -69,19 +70,30 @@ type CategoryFilter = 'All' | SkillItem['category'];
     </section>
   `,
   styles: [`
+    .skills-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin: 1.5rem 0 1.15rem;
+    }
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin: 2rem 0;
+      gap: 0.5rem;
+    }
+    .skills-count {
+      font-size: 0.75rem;
+      color: var(--text-muted);
     }
     .filter-tab {
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(11, 27, 22, 0.65);
       border: 1px solid rgba(148, 163, 184, 0.16);
       color: var(--text-secondary);
-      padding: 0.5rem 1rem;
+      padding: 0.42rem 0.85rem;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       cursor: pointer;
       transition: all 0.25s ease;
     }
@@ -90,26 +102,27 @@ type CategoryFilter = 'All' | SkillItem['category'];
       color: var(--text-primary);
     }
     .filter-tab.active {
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.2), rgba(129, 140, 248, 0.2));
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.22), rgba(251, 191, 36, 0.2));
       border-color: var(--accent-cyan);
       color: var(--accent-cyan);
-      box-shadow: 0 0 20px -6px rgba(34, 211, 238, 0.5);
+      box-shadow: 0 0 20px -6px rgba(52, 211, 153, 0.45);
     }
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 1.15rem;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0.6rem;
     }
     .skill-card {
-      padding: 1.25rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 0.85rem;
       overflow: hidden;
-      animation: cardPop 0.45s var(--ease-out-expo) both;
+      animation: cardPop 0.35s var(--ease-out-expo) both;
     }
     .skill-card::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(34, 211, 238, 0.12), transparent 65%);
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(52, 211, 153, 0.13), transparent 65%);
       opacity: 0;
       transition: opacity 0.3s ease;
       pointer-events: none;
@@ -120,32 +133,28 @@ type CategoryFilter = 'All' | SkillItem['category'];
     .skill-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
     }
     .skill-name {
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       color: var(--text-primary);
     }
-    .skill-cat {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      margin-top: 0.15rem;
+    .skill-pct {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
     }
     .skill-tag {
-      font-size: 0.68rem;
-      color: var(--accent-cyan);
-      background: rgba(34, 211, 238, 0.1);
-      border: 1px solid rgba(34, 211, 238, 0.22);
-      padding: 0.2rem 0.55rem;
-      border-radius: 0.4rem;
+      font-size: 0.65rem;
+      color: var(--accent-indigo);
       white-space: nowrap;
     }
     .bar-track {
-      height: 6px;
+      height: 4px;
       border-radius: 999px;
       background: rgba(148, 163, 184, 0.12);
       overflow: hidden;
@@ -159,7 +168,8 @@ type CategoryFilter = 'All' | SkillItem['category'];
     .bar-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 0.72rem;
+      align-items: center;
+      font-size: 0.68rem;
       color: var(--text-muted);
       margin-top: 0.45rem;
     }

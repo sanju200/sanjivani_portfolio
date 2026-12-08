@@ -1,15 +1,13 @@
-import { Component, EventEmitter, Output, signal } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
 import { PROFILE } from '../../data/portfolio.data';
 import { ScrollRevealDirective } from '../../directives/scroll-reveal.directive';
-import { MagneticDirective } from '../../directives/magnetic.directive';
 import { Tilt3dDirective } from '../../directives/tilt-3d.directive';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule, FormsModule, ScrollRevealDirective, MagneticDirective, Tilt3dDirective],
+  imports: [CommonModule, ScrollRevealDirective, Tilt3dDirective],
   template: `
     <section id="contact" class="section-pad">
       <div class="container-max">
@@ -21,8 +19,8 @@ import { Tilt3dDirective } from '../../directives/tilt-3d.directive';
           </p>
         </div>
 
-        <div class="contact-grid">
-          <div class="contact-info glass-card" appScrollReveal [revealDelay]="80" appTilt3d [tiltMax]="4">
+        <div class="contact-wrap">
+          <div class="contact-info glass-card" appScrollReveal [revealDelay]="80" appTilt3d [tiltMax]="3">
             <h3 class="info-title">Direct Channels</h3>
             <p class="info-desc">Click to copy email or phone, or connect via GitHub and LinkedIn.</p>
 
@@ -60,41 +58,15 @@ import { Tilt3dDirective } from '../../directives/tilt-3d.directive';
               </a>
             </div>
           </div>
-
-          <form class="contact-form glass-card" (ngSubmit)="submitForm()" appScrollReveal [revealDelay]="150">
-            <h3 class="info-title">Send a Quick Message</h3>
-            <div class="field">
-              <label class="font-mono" for="c-name">YOUR NAME</label>
-              <input id="c-name" type="text" [(ngModel)]="name" name="name" placeholder="Recruiter / Founder / Engineer" required />
-            </div>
-            <div class="field">
-              <label class="font-mono" for="c-email">YOUR EMAIL</label>
-              <input id="c-email" type="email" [(ngModel)]="email" name="email" placeholder="you&#64;company.com" required />
-            </div>
-            <div class="field">
-              <label class="font-mono" for="c-msg">MESSAGE</label>
-              <textarea id="c-msg" rows="4" [(ngModel)]="message" name="message" placeholder="Let's discuss a role or project..." required></textarea>
-            </div>
-            <button type="submit" class="btn-primary submit-btn" appMagnetic>
-              @if (sent()) {
-                <span>✓ Message Prepared in Mail Client</span>
-              } @else {
-                <span>Send Message →</span>
-              }
-            </button>
-          </form>
         </div>
       </div>
     </section>
   `,
   styles: [`
-    .contact-grid {
-      margin-top: 3rem;
-      display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 1.75rem;
+    .contact-wrap {
+      margin-top: 2.5rem;
     }
-    .contact-info, .contact-form {
+    .contact-info {
       padding: 2rem;
     }
     .info-title {
@@ -108,18 +80,18 @@ import { Tilt3dDirective } from '../../directives/tilt-3d.directive';
       margin: 0 0 1.5rem;
     }
     .channel-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.8rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
     }
     .channel-item {
       width: 100%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.9rem 1.1rem;
+      padding: 0.95rem 1.15rem;
       border-radius: 0.85rem;
-      background: rgba(6, 7, 11, 0.6);
+      background: rgba(6, 16, 13, 0.62);
       border: 1px solid rgba(148, 163, 184, 0.14);
       color: var(--text-primary);
       text-decoration: none;
@@ -129,7 +101,7 @@ import { Tilt3dDirective } from '../../directives/tilt-3d.directive';
     }
     .channel-item:hover {
       border-color: var(--accent-cyan);
-      transform: translateX(4px);
+      transform: translateY(-2px);
     }
     .ch-label {
       font-size: 0.68rem;
@@ -147,42 +119,10 @@ import { Tilt3dDirective } from '../../directives/tilt-3d.directive';
       flex-shrink: 0;
       margin-left: 0.75rem;
     }
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-    label {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      letter-spacing: 0.08em;
-    }
-    input, textarea {
-      width: 100%;
-      padding: 0.85rem 1rem;
-      border-radius: 0.75rem;
-      background: rgba(6, 7, 11, 0.7);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.25s ease;
-    }
-    input:focus, textarea:focus {
-      border-color: var(--accent-cyan);
-    }
-    .submit-btn {
-      margin-top: 0.4rem;
-      width: 100%;
-    }
-    @media (max-width: 860px) {
-      .contact-grid { grid-template-columns: 1fr; }
+    @media (max-width: 760px) {
+      .channel-list {
+        grid-template-columns: 1fr;
+      }
     }
   `]
 })
@@ -190,24 +130,9 @@ export class ContactComponent {
   @Output() notify = new EventEmitter<string>();
 
   readonly profile = PROFILE;
-  readonly sent = signal(false);
-
-  name = '';
-  email = '';
-  message = '';
 
   copy(text: string, msg: string): void {
     navigator.clipboard?.writeText(text);
     this.notify.emit(msg);
-  }
-
-  submitForm(): void {
-    if (!this.name.trim() || !this.email.trim() || !this.message.trim()) return;
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${this.name}`);
-    const body = encodeURIComponent(`${this.message}\n\nFrom: ${this.name} (${this.email})`);
-    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
-    this.sent.set(true);
-    this.notify.emit('Opening your email client...');
-    setTimeout(() => this.sent.set(false), 3500);
   }
 }

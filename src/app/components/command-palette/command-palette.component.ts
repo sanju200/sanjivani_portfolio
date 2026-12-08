@@ -69,7 +69,7 @@ interface PaletteAction {
       width: 100%;
       max-width: 560px;
       background: rgba(11, 15, 25, 0.96);
-      border: 1px solid rgba(34, 211, 238, 0.3);
+      border: 1px solid rgba(52, 211, 153, 0.3);
       overflow: hidden;
       box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.85);
     }
@@ -125,7 +125,7 @@ interface PaletteAction {
       transition: background 0.15s ease;
     }
     .palette-item:hover {
-      background: rgba(34, 211, 238, 0.12);
+      background: rgba(52, 211, 153, 0.12);
     }
     .item-label {
       font-weight: 500;

@@ -1,7 +1,6 @@
 import { Component, EventEmitter, HostListener, Input, Output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MagneticDirective } from '../../directives/magnetic.directive';
-import { PROFILE } from '../../data/portfolio.data';
 
 @Component({
   selector: 'app-navbar',
@@ -11,11 +10,6 @@ import { PROFILE } from '../../data/portfolio.data';
     <header class="nav-wrapper" [class.scrolled]="isScrolled()">
       <div class="scroll-progress" [style.transform]="'scaleX(' + scrollProgress() + ')'"></div>
       <div class="container-max nav-inner">
-        <a href="#hero" class="brand" appMagnetic>
-          <span class="brand-dot"></span>
-          <span class="font-mono">{{ profile.shortName }}</span>
-        </a>
-
         <nav class="nav-links" aria-label="Primary navigation">
           @for (item of navItems; track item.id) {
             <a
@@ -82,10 +76,10 @@ import { PROFILE } from '../../data/portfolio.data';
       border-bottom: 1px solid transparent;
     }
     .nav-wrapper.scrolled {
-      background: rgba(6, 7, 11, 0.82);
+      background: rgba(6, 16, 13, 0.84);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-bottom-color: rgba(148, 163, 184, 0.12);
+      border-bottom-color: rgba(52, 211, 153, 0.14);
     }
     .scroll-progress {
       position: absolute;
@@ -104,30 +98,14 @@ import { PROFILE } from '../../data/portfolio.data';
       justify-content: space-between;
       gap: 1rem;
     }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      color: var(--text-primary);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 1rem;
-    }
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent-cyan);
-      box-shadow: 0 0 12px var(--accent-cyan);
-    }
     .nav-links {
       display: flex;
       align-items: center;
       gap: 0.25rem;
       padding: 0.3rem;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(148, 163, 184, 0.12);
+      background: rgba(11, 27, 22, 0.7);
+      border: 1px solid rgba(52, 211, 153, 0.15);
     }
     .nav-link {
       color: var(--text-secondary);
@@ -141,7 +119,7 @@ import { PROFILE } from '../../data/portfolio.data';
     .nav-link:hover,
     .nav-link.active {
       color: var(--text-primary);
-      background: rgba(34, 211, 238, 0.12);
+      background: rgba(52, 211, 153, 0.14);
     }
     .nav-link.active {
       color: var(--accent-cyan);
@@ -175,9 +153,9 @@ import { PROFILE } from '../../data/portfolio.data';
       font-size: 0.85rem;
       font-weight: 600;
       text-decoration: none;
-      color: #050811;
-      background: linear-gradient(135deg, var(--accent-cyan), #67e8f9);
-      box-shadow: 0 4px 18px -4px rgba(34, 211, 238, 0.5);
+      color: #041a12;
+      background: linear-gradient(135deg, var(--accent-cyan), #a7f3d0);
+      box-shadow: 0 4px 18px -4px rgba(52, 211, 153, 0.5);
     }
     .mobile-toggle {
       display: none;
@@ -199,7 +177,7 @@ import { PROFILE } from '../../data/portfolio.data';
       display: flex;
       flex-direction: column;
       padding: 1rem 1.5rem 1.5rem;
-      background: rgba(6, 7, 11, 0.96);
+      background: rgba(6, 16, 13, 0.96);
       border-bottom: 1px solid var(--border-subtle);
       gap: 0.5rem;
     }
@@ -219,7 +197,6 @@ export class NavbarComponent {
   @Input() activeSection = 'hero';
   @Output() openCommandPalette = new EventEmitter<void>();
 
-  readonly profile = PROFILE;
   readonly isScrolled = signal(false);
   readonly scrollProgress = signal(0);
   readonly mobileOpen = signal(false);

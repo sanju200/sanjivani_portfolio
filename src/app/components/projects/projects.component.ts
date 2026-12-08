@@ -132,13 +132,13 @@ import { MagneticDirective } from '../../directives/magnetic.directive';
     .project-glow {
       position: absolute;
       inset: 0;
-      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(34, 211, 238, 0.14), transparent 60%);
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(52, 211, 153, 0.14), transparent 60%);
       opacity: 0;
       transition: opacity 0.35s ease;
       pointer-events: none;
     }
     .accent-indigo .project-glow {
-      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(129, 140, 248, 0.16), transparent 60%);
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(52, 211, 153, 0.16), transparent 60%);
     }
     .project-card:hover .project-glow { opacity: 1; }
     .project-top {
@@ -157,15 +157,15 @@ import { MagneticDirective } from '../../directives/magnetic.directive';
     .project-badge {
       font-size: 0.72rem;
       color: var(--accent-cyan);
-      background: rgba(34, 211, 238, 0.1);
-      border: 1px solid rgba(34, 211, 238, 0.25);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.25);
       padding: 0.3rem 0.7rem;
       border-radius: 999px;
     }
     .accent-indigo .project-badge {
       color: var(--accent-indigo);
-      background: rgba(129, 140, 248, 0.1);
-      border-color: rgba(129, 140, 248, 0.25);
+      background: rgba(52, 211, 153, 0.1);
+      border-color: rgba(52, 211, 153, 0.25);
     }
     .ext-link {
       color: var(--text-secondary);
@@ -197,7 +197,7 @@ import { MagneticDirective } from '../../directives/magnetic.directive';
     .pipeline-box {
       padding: 0.9rem 1rem;
       border-radius: 0.85rem;
-      background: rgba(6, 7, 11, 0.65);
+      background: rgba(6, 16, 13, 0.68);
       border: 1px solid rgba(148, 163, 184, 0.12);
       margin-bottom: 1.25rem;
     }
@@ -215,14 +215,14 @@ import { MagneticDirective } from '../../directives/magnetic.directive';
     .pipe-step {
       padding: 0.45rem 0.6rem;
       border-radius: 0.5rem;
-      background: rgba(34, 211, 238, 0.06);
-      border: 1px solid rgba(34, 211, 238, 0.16);
+      background: rgba(52, 211, 153, 0.07);
+      border: 1px solid rgba(52, 211, 153, 0.18);
       font-size: 0.72rem;
       color: var(--text-primary);
     }
     .accent-indigo .pipe-step {
-      background: rgba(129, 140, 248, 0.07);
-      border-color: rgba(129, 140, 248, 0.2);
+      background: rgba(52, 211, 153, 0.08);
+      border-color: rgba(52, 211, 153, 0.22);
     }
     .project-highlights {
       margin: 0 0 1.35rem;

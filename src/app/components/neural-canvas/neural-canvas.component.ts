@@ -8,18 +8,20 @@ import {
   inject
 } from '@angular/core';
 
-interface Particle {
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  baseVx: number;
-  baseVy: number;
-  radius: number;
-  color: string;
+interface WaveRibbon {
+  yRatio: number;
+  amplitude: number;
+  frequency: number;
+  speed: number;
+  phase: number;
+  lineWidth: number;
+  strokeStart: string;
+  strokeMid: string;
+  strokeEnd: string;
+  fillAlpha: number;
 }
 
-interface Shockwave {
+interface Ripple {
   x: number;
   y: number;
   radius: number;
@@ -50,12 +52,63 @@ export class NeuralCanvasComponent implements AfterViewInit, OnDestroy {
   @ViewChild('canvas', { static: true }) canvasRef!: ElementRef<HTMLCanvasElement>;
 
   private readonly ngZone = inject(NgZone);
-  private particles: Particle[] = [];
-  private shockwaves: Shockwave[] = [];
+  private ripples: Ripple[] = [];
   private rafId: number | null = null;
-  private mouse = { x: -9999, y: -9999 };
+  private time = 0;
+  private mouse = { x: -9999, y: -9999, smoothX: 0.5, smoothY: 0.5 };
   private width = 0;
   private height = 0;
+
+  private readonly ribbons: WaveRibbon[] = [
+    {
+      yRatio: 0.28,
+      amplitude: 46,
+      frequency: 0.0028,
+      speed: 0.008,
+      phase: 0,
+      lineWidth: 1.6,
+      strokeStart: 'rgba(52, 211, 153, 0.04)',
+      strokeMid: 'rgba(52, 211, 153, 0.28)',
+      strokeEnd: 'rgba(251, 191, 36, 0.05)',
+      fillAlpha: 0.035
+    },
+    {
+      yRatio: 0.44,
+      amplitude: 62,
+      frequency: 0.0022,
+      speed: -0.006,
+      phase: 1.6,
+      lineWidth: 1.4,
+      strokeStart: 'rgba(251, 191, 36, 0.04)',
+      strokeMid: 'rgba(251, 191, 36, 0.22)',
+      strokeEnd: 'rgba(52, 211, 153, 0.06)',
+      fillAlpha: 0.03
+    },
+    {
+      yRatio: 0.62,
+      amplitude: 54,
+      frequency: 0.0031,
+      speed: 0.007,
+      phase: 3.1,
+      lineWidth: 1.5,
+      strokeStart: 'rgba(110, 231, 183, 0.03)',
+      strokeMid: 'rgba(52, 211, 153, 0.22)',
+      strokeEnd: 'rgba(251, 191, 36, 0.05)',
+      fillAlpha: 0.028
+    },
+    {
+      yRatio: 0.78,
+      amplitude: 40,
+      frequency: 0.0025,
+      speed: -0.005,
+      phase: 4.5,
+      lineWidth: 1.2,
+      strokeStart: 'rgba(251, 191, 36, 0.03)',
+      strokeMid: 'rgba(167, 243, 208, 0.18)',
+      strokeEnd: 'rgba(52, 211, 153, 0.04)',
+      fillAlpha: 0.022
+    }
+  ];
 
   private readonly onResize = () => this.setupCanvas();
   private readonly onMouseMove = (e: MouseEvent) => {
@@ -67,25 +120,13 @@ export class NeuralCanvasComponent implements AfterViewInit, OnDestroy {
     this.mouse.y = -9999;
   };
   private readonly onClick = (e: MouseEvent) => {
-    this.shockwaves.push({
+    this.ripples.push({
       x: e.clientX,
       y: e.clientY,
-      radius: 8,
-      maxRadius: 240,
-      alpha: 0.75
+      radius: 10,
+      maxRadius: 260,
+      alpha: 0.55
     });
-
-    // Apply radial impulse to nearby particles
-    for (const p of this.particles) {
-      const dx = p.x - e.clientX;
-      const dy = p.y - e.clientY;
-      const dist = Math.hypot(dx, dy);
-      if (dist < 220 && dist > 1) {
-        const impulse = ((220 - dist) / 220) * 5.2;
-        p.vx += (dx / dist) * impulse;
-        p.vy += (dy / dist) * impulse;
-      }
-    }
   };
 
   ngAfterViewInit(): void {
@@ -115,23 +156,6 @@ export class NeuralCanvasComponent implements AfterViewInit, OnDestroy {
     if (ctx) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-
-    const count = Math.min(Math.floor((this.width * this.height) / 19000), 78);
-    const palette = ['rgba(34, 211, 238, 0.8)', 'rgba(129, 140, 248, 0.75)', 'rgba(52, 211, 153, 0.65)'];
-    this.particles = Array.from({ length: count }, () => {
-      const vx = (Math.random() - 0.5) * 0.45;
-      const vy = (Math.random() - 0.5) * 0.45;
-      return {
-        x: Math.random() * this.width,
-        y: Math.random() * this.height,
-        vx,
-        vy,
-        baseVx: vx,
-        baseVy: vy,
-        radius: Math.random() * 1.9 + 1,
-        color: palette[Math.floor(Math.random() * palette.length)]
-      };
-    });
   }
 
   private animate(): void {
@@ -140,80 +164,78 @@ export class NeuralCanvasComponent implements AfterViewInit, OnDestroy {
     if (!ctx) return;
 
     ctx.clearRect(0, 0, this.width, this.height);
+    this.time += 1;
 
-    // Draw & update shockwave rings
-    for (let s = this.shockwaves.length - 1; s >= 0; s--) {
-      const wave = this.shockwaves[s];
-      wave.radius += 7.5;
-      wave.alpha *= 0.93;
+    const targetX = this.mouse.x > 0 ? this.mouse.x / Math.max(this.width, 1) : 0.5;
+    const targetY = this.mouse.y > 0 ? this.mouse.y / Math.max(this.height, 1) : 0.5;
+    this.mouse.smoothX += (targetX - this.mouse.smoothX) * 0.04;
+    this.mouse.smoothY += (targetY - this.mouse.smoothY) * 0.04;
+
+    // Draw flowing topographic aurora silk ribbons
+    for (const ribbon of this.ribbons) {
+      const baseY = this.height * ribbon.yRatio + (this.mouse.smoothY - 0.5) * 32;
+      const t = this.time * ribbon.speed + ribbon.phase;
 
       ctx.beginPath();
-      ctx.arc(wave.x, wave.y, wave.radius, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(34, 211, 238, ${wave.alpha.toFixed(3)})`;
-      ctx.lineWidth = 1.6;
+      const step = 24;
+      for (let x = -step; x <= this.width + step; x += step) {
+        const wave1 = Math.sin(x * ribbon.frequency + t) * ribbon.amplitude;
+        const wave2 = Math.cos(x * ribbon.frequency * 0.55 - t * 1.3 + this.mouse.smoothX * 2.2) * (ribbon.amplitude * 0.45);
+        let y = baseY + wave1 + wave2;
+
+        if (this.mouse.x > 0) {
+          const dx = x - this.mouse.x;
+          const dy = y - this.mouse.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 220) {
+            const push = ((220 - dist) / 220) * 26;
+            y += dy >= 0 ? push : -push;
+          }
+        }
+
+        if (x === -step) {
+          ctx.moveTo(x, y);
+        } else {
+          ctx.lineTo(x, y);
+        }
+      }
+
+      const grad = ctx.createLinearGradient(0, baseY - ribbon.amplitude, this.width, baseY + ribbon.amplitude);
+      grad.addColorStop(0, ribbon.strokeStart);
+      grad.addColorStop(0.5, ribbon.strokeMid);
+      grad.addColorStop(1, ribbon.strokeEnd);
+
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = ribbon.lineWidth;
       ctx.stroke();
 
-      if (wave.radius >= wave.maxRadius || wave.alpha < 0.02) {
-        this.shockwaves.splice(s, 1);
-      }
+      // Subtle translucent silk wash below each ribbon
+      ctx.lineTo(this.width + step, this.height);
+      ctx.lineTo(-step, this.height);
+      ctx.closePath();
+
+      const fillGrad = ctx.createLinearGradient(0, baseY - ribbon.amplitude, 0, this.height);
+      fillGrad.addColorStop(0, `rgba(52, 211, 153, ${ribbon.fillAlpha})`);
+      fillGrad.addColorStop(0.45, `rgba(251, 191, 36, ${ribbon.fillAlpha * 0.65})`);
+      fillGrad.addColorStop(1, 'rgba(6, 16, 13, 0)');
+      ctx.fillStyle = fillGrad;
+      ctx.fill();
     }
 
-    const maxDist = 150;
-    const mouseDist = 185;
-
-    for (let i = 0; i < this.particles.length; i++) {
-      const p = this.particles[i];
-
-      // Smoothly damp velocity back to base drift after shockwaves
-      p.vx += (p.baseVx - p.vx) * 0.04;
-      p.vy += (p.baseVy - p.vy) * 0.04;
-
-      p.x += p.vx;
-      p.y += p.vy;
-
-      if (p.x < 0 || p.x > this.width) {
-        p.vx *= -1;
-        p.baseVx *= -1;
-      }
-      if (p.y < 0 || p.y > this.height) {
-        p.vy *= -1;
-        p.baseVy *= -1;
-      }
-
-      const mdx = this.mouse.x - p.x;
-      const mdy = this.mouse.y - p.y;
-      const mDist = Math.hypot(mdx, mdy);
-      if (mDist < mouseDist && mDist > 1) {
-        const force = (mouseDist - mDist) / mouseDist;
-        p.x -= (mdx / mDist) * force * 0.95;
-        p.y -= (mdy / mDist) * force * 0.95;
-
-        ctx.beginPath();
-        ctx.strokeStyle = `rgba(34, 211, 238, ${(1 - mDist / mouseDist) * 0.34})`;
-        ctx.lineWidth = 1.05;
-        ctx.moveTo(p.x, p.y);
-        ctx.lineTo(this.mouse.x, this.mouse.y);
-        ctx.stroke();
-      }
+    // Draw & update click ripples
+    for (let r = this.ripples.length - 1; r >= 0; r--) {
+      const ripple = this.ripples[r];
+      ripple.radius += 6.5;
+      ripple.alpha *= 0.93;
 
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      ctx.fillStyle = p.color;
-      ctx.fill();
+      ctx.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(52, 211, 153, ${ripple.alpha.toFixed(3)})`;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
 
-      for (let j = i + 1; j < this.particles.length; j++) {
-        const q = this.particles[j];
-        const dx = p.x - q.x;
-        const dy = p.y - q.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < maxDist) {
-          ctx.beginPath();
-          ctx.strokeStyle = `rgba(148, 163, 184, ${(1 - dist / maxDist) * 0.16})`;
-          ctx.lineWidth = 0.8;
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          ctx.stroke();
-        }
+      if (ripple.radius >= ripple.maxRadius || ripple.alpha < 0.02) {
+        this.ripples.splice(r, 1);
       }
     }
 

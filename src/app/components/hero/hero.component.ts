@@ -32,7 +32,7 @@ import { SplitTextDirective } from '../../directives/split-text.directive';
           </div>
 
           <h1 class="hero-title" appScrollReveal [revealDelay]="80">
-            Hi, I'm <span class="gradient-text" [appSplitText]="profile.name" [splitBaseDelay]="140">{{ profile.name }}</span>
+            Hi, I'm <span class="gradient-text hero-name" [appSplitText]="profile.name" [splitBaseDelay]="140">{{ profile.name }}</span>
           </h1>
 
           <div class="role-row" appScrollReveal [revealDelay]="160">
@@ -149,11 +149,15 @@ import { SplitTextDirective } from '../../directives/split-text.directive';
     }
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.6rem, 5.2vw, 4.2rem);
+      font-size: clamp(1.75rem, 4.2vw, 3.35rem);
       font-weight: 700;
       letter-spacing: -0.035em;
       line-height: 1.08;
       margin: 0 0 1rem;
+    }
+    .hero-name {
+      display: inline-block;
+      white-space: nowrap;
     }
     .role-row {
       display: flex;
@@ -192,7 +196,7 @@ import { SplitTextDirective } from '../../directives/split-text.directive';
     .morph-aura {
       position: absolute;
       inset: -24px;
-      background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(129, 140, 248, 0.22), rgba(52, 211, 153, 0.16));
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.22), rgba(251, 191, 36, 0.2), rgba(110, 231, 183, 0.16));
       filter: blur(42px);
       z-index: -1;
       animation: morphBlob 12s ease-in-out infinite;
@@ -215,7 +219,7 @@ import { SplitTextDirective } from '../../directives/split-text.directive';
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(34, 211, 238, 0.12), transparent 60%);
+      background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(52, 211, 153, 0.13), transparent 60%);
       opacity: 0;
       transition: opacity 0.3s ease;
       pointer-events: none;
@@ -249,7 +253,7 @@ import { SplitTextDirective } from '../../directives/split-text.directive';
       padding: 1rem 0;
       border-top: 1px solid var(--border-subtle);
       border-bottom: 1px solid var(--border-subtle);
-      background: rgba(11, 15, 23, 0.55);
+      background: rgba(10, 25, 20, 0.62);
       mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
     }
     .marquee-pill {
